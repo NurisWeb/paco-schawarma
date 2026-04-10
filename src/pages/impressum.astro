@@ -1,0 +1,75 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+
+const name = import.meta.env.SITE_NAME;
+const street = import.meta.env.ADDRESS_STREET;
+const zip = import.meta.env.ADDRESS_ZIP;
+const city = import.meta.env.ADDRESS_CITY;
+const phone = import.meta.env.CONTACT_PHONE;
+const email = import.meta.env.CONTACT_EMAIL;
+---
+
+<BaseLayout title="Impressum" description="Impressum von PACO Schwarma">
+  <div class="min-h-screen pt-32 pb-24 px-6">
+    <div class="max-w-2xl mx-auto">
+      <h1
+        class="text-6xl uppercase text-white mb-12"
+        style="font-family: 'Bebas Neue', sans-serif;"
+      >
+        Impressum
+      </h1>
+
+      <div class="space-y-8 text-[#888] text-sm leading-relaxed">
+        <section>
+          <h2 class="text-white font-bold text-base mb-2 tracking-wider uppercase">Angaben gemäß § 5 TMG</h2>
+          <p>
+            {name}<br />
+            {street}<br />
+            {zip} {city}
+          </p>
+        </section>
+
+        <section>
+          <h2 class="text-white font-bold text-base mb-2 tracking-wider uppercase">Kontakt</h2>
+          <p>
+            Telefon: <a href={`tel:${phone?.replace(/\s/g,'')}`} class="hover:text-[#FF4500] transition-colors">{phone}</a><br />
+            E-Mail: <a href={`mailto:${email}`} class="hover:text-[#FF4500] transition-colors">{email}</a>
+          </p>
+        </section>
+
+        <section>
+          <h2 class="text-white font-bold text-base mb-2 tracking-wider uppercase">Umsatzsteuer-ID</h2>
+          <p>Umsatzsteuer-Identifikationsnummer gemäß § 27a UStG:<br /><em>PLACEHOLDER – bitte eintragen</em></p>
+        </section>
+
+        <section>
+          <h2 class="text-white font-bold text-base mb-2 tracking-wider uppercase">Streitschlichtung</h2>
+          <p>
+            Die Europäische Kommission stellt eine Plattform zur Online-Streitbeilegung (OS) bereit:
+            <a href="https://ec.europa.eu/consumers/odr/" target="_blank" rel="noopener noreferrer" class="text-[#FF4500] hover:underline">
+              https://ec.europa.eu/consumers/odr/
+            </a><br />
+            Unsere E-Mail-Adresse finden Sie oben im Impressum. Wir sind nicht bereit oder verpflichtet,
+            an Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen.
+          </p>
+        </section>
+
+        <section>
+          <h2 class="text-white font-bold text-base mb-2 tracking-wider uppercase">Haftung für Inhalte</h2>
+          <p>
+            Als Diensteanbieter sind wir gemäß § 7 Abs.1 TMG für eigene Inhalte auf diesen Seiten nach den
+            allgemeinen Gesetzen verantwortlich. Nach §§ 8 bis 10 TMG sind wir als Diensteanbieter jedoch nicht
+            verpflichtet, übermittelte oder gespeicherte fremde Informationen zu überwachen oder nach Umständen zu
+            forschen, die auf eine rechtswidrige Tätigkeit hinweisen.
+          </p>
+        </section>
+      </div>
+
+      <div class="mt-12">
+        <a href="/" class="text-[#555] hover:text-[#FF4500] text-xs tracking-widest uppercase transition-colors">
+          ← Zurück zur Startseite
+        </a>
+      </div>
+    </div>
+  </div>
+</BaseLayout>

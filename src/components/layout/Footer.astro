@@ -1,0 +1,82 @@
+---
+const currentYear = new Date().getFullYear();
+---
+
+<footer class="bg-[#0a0a0a] border-t border-[#141414] relative overflow-hidden pt-16 pb-8 px-6">
+
+  <!-- Riesige Ghost-Schrift -->
+  <div
+    class="absolute inset-x-0 flex justify-center items-center select-none pointer-events-none"
+    style="top: 50%; transform: translateY(-50%);"
+    aria-hidden="true"
+  >
+    <span
+      class="text-white uppercase whitespace-nowrap"
+      style="font-family: 'Bebas Neue', sans-serif; font-size: 14vw; line-height: 0.7; opacity: 0.025; letter-spacing: 0.05em;"
+    >
+      PACO SCHWARMA
+    </span>
+  </div>
+
+  <!-- Footer Content -->
+  <div class="relative z-10 max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
+    <!-- Logo + Copyright -->
+    <div class="flex flex-col items-center md:items-start gap-1.5">
+      <span style="font-family: 'Bebas Neue', sans-serif;">
+        <span class="text-white text-2xl tracking-widest">PACO</span>
+        <span class="text-[#FF4500] text-xl">.</span>
+      </span>
+      <p class="text-xs text-[#333] tracking-widest uppercase">
+        &copy; {currentYear} PACO Schwarma. Alle Rechte vorbehalten.
+      </p>
+    </div>
+
+    <!-- Nav Links -->
+    <nav class="flex flex-wrap justify-center gap-6 text-xs tracking-wider uppercase text-[#333]" aria-label="Footer Navigation">
+      <a href="/impressum" class="hover:text-white transition-colors">Impressum</a>
+      <a href="/datenschutz" class="hover:text-white transition-colors">Datenschutz</a>
+      <a href="#faq" class="hover:text-white transition-colors">FAQ</a>
+      <a href="#kontakt" class="hover:text-white transition-colors">Kontakt</a>
+    </nav>
+
+    <!-- Social Icons -->
+    <div class="flex items-center gap-3">
+      <a
+        href={import.meta.env.SOCIAL_INSTAGRAM}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Instagram"
+        class="w-9 h-9 border border-[#1e1e1e] flex items-center justify-center text-[#333] hover:text-[#FF4500] hover:border-[#FF4500] transition-colors"
+      >
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
+          <circle cx="12" cy="12" r="4"/>
+          <circle cx="17.5" cy="6.5" r="0.8" fill="currentColor" stroke="none"/>
+        </svg>
+      </a>
+      <a
+        href={import.meta.env.SOCIAL_TIKTOK}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="TikTok"
+        class="w-9 h-9 border border-[#1e1e1e] flex items-center justify-center text-[#333] hover:text-[#FF4500] hover:border-[#FF4500] transition-colors"
+      >
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1V9.01a6.33 6.33 0 00-.79-.05 6.34 6.34 0 00-6.34 6.34 6.34 6.34 0 006.34 6.34 6.34 6.34 0 006.33-6.34V8.69a8.18 8.18 0 004.78 1.52V6.78a4.85 4.85 0 01-1.01-.09z"/>
+        </svg>
+      </a>
+      <a
+        href={import.meta.env.SOCIAL_GOOGLE_MAPS}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Google Maps"
+        class="w-9 h-9 border border-[#1e1e1e] flex items-center justify-center text-[#333] hover:text-[#FF4500] hover:border-[#FF4500] transition-colors"
+      >
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/>
+          <circle cx="12" cy="9" r="2.5"/>
+        </svg>
+      </a>
+    </div>
+  </div>
+</footer>

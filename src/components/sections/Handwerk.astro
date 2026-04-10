@@ -1,0 +1,103 @@
+---
+const stats = [
+  { value: '48H', label: 'Mariniert' },
+  { value: '14', label: 'Gewürze' },
+];
+---
+
+<section id="handwerk" class="relative bg-[#0a0a0a] py-32 px-6 md:px-12 overflow-hidden border-b border-[#222]">
+  <!-- Ghost-Schrift Hintergrund -->
+  <div
+    class="absolute top-8 left-[-1vw] whitespace-nowrap select-none pointer-events-none z-0 uppercase leading-none"
+    style="font-family: 'Bebas Neue', sans-serif; font-size: 20vw; color: rgba(255,255,255,0.018);"
+    aria-hidden="true"
+  >
+    HANDWERK
+  </div>
+
+  <div class="relative z-10 max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-16 items-center">
+
+    <!-- Links: Text -->
+    <div class="lg:col-span-5 flex flex-col">
+      <div class="flex items-center gap-4 mb-3">
+        <span class="block w-10 h-px bg-[#FF4500]"></span>
+        <span class="text-[#FF4500] text-xs font-bold tracking-[0.3em] uppercase">// Die Hardware</span>
+      </div>
+
+      <h2
+        class="text-white uppercase leading-none mb-8"
+        style="font-family: 'Bebas Neue', sans-serif; font-size: clamp(3.5rem, 8vw, 7.5rem); line-height: 0.85;"
+      >
+        Handwerk<br />
+        <span style="color: #2a2a2a;">Statt</span><br />
+        Massenware
+      </h2>
+
+      <div class="space-y-5 text-[#888] leading-relaxed max-w-md text-lg">
+        <p>
+          Vergiss das billige Hackfleisch. Unser Spieß besteht aus soliden Schichten
+          feinsten Kalbfleischs, gestapelt von Hand jeden Morgen und über Nacht
+          in 14 Gewürzen mariniert.
+        </p>
+        <p class="text-white font-medium">
+          Knusprige Kruste. Saftiger Kern. Serviert in frisch gebackenem Fladenbrot.
+          <strong class="text-[#FF4500]"> Kein Hack. Kein Kompromiss.</strong>
+        </p>
+      </div>
+
+      <!-- Stats -->
+      <div class="grid grid-cols-2 gap-8 mt-12 pt-10 border-t border-[#1e1e1e]">
+        {stats.map(s => (
+          <div>
+            <div
+              class="leading-none text-[#FF4500]"
+              style="font-family: 'Bebas Neue', sans-serif; font-size: 4rem;"
+            >
+              {s.value}
+            </div>
+            <div class="text-xs uppercase tracking-widest text-[#555] font-bold mt-1">{s.label}</div>
+          </div>
+        ))}
+      </div>
+    </div>
+
+    <!-- Rechts: gestapelte Bilder -->
+    <div class="lg:col-span-7 relative h-[500px] lg:h-[600px]">
+      <!-- Bild 1: hinten rechts, grayscale → color on hover -->
+      <div
+        class="absolute top-0 right-0 md:right-12 z-20 overflow-hidden"
+        style="width: 70%; height: 420px; box-shadow: 10px 10px 0 0 #FF4500; transition: transform 0.4s ease, box-shadow 0.4s ease;"
+        onmouseenter="this.style.transform='translate(-4px,-4px)'; this.style.boxShadow='14px 14px 0 0 #FF4500';"
+        onmouseleave="this.style.transform=''; this.style.boxShadow='10px 10px 0 0 #FF4500';"
+      >
+        <img
+          src="https://images.unsplash.com/photo-1529193591184-b1d58069ecdd?auto=format&fit=crop&w=900&q=80"
+          alt="Schwarma Spieß aus der Nähe"
+          class="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-500"
+          loading="lazy"
+        />
+      </div>
+
+      <!-- Bild 2: vorne links, rotiert -->
+      <div
+        class="absolute bottom-0 left-0 z-30 border-4 border-[#0a0a0a] overflow-hidden"
+        style="width: 58%; height: 340px; transform: rotate(-3deg);"
+      >
+        <img
+          src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=800&q=80"
+          alt="Handgefertigter Schwarma Spieß"
+          class="w-full h-full object-cover"
+          loading="lazy"
+        />
+        <!-- Orange Stat-Badge -->
+        <div
+          class="absolute text-[#050505]"
+          style="bottom: -1.25rem; right: -1.25rem; background: #FF4500; padding: 0.75rem 1rem; transform: rotate(3deg);"
+        >
+          <span style="font-family: 'Bebas Neue', sans-serif; font-size: 2.25rem; display: block; line-height: 1;">100%</span>
+          <span class="text-xs uppercase font-black tracking-widest">Handgemacht</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

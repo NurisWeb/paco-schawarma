@@ -1,0 +1,80 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+
+const email = import.meta.env.CONTACT_EMAIL;
+const siteUrl = import.meta.env.SITE_URL;
+---
+
+<BaseLayout title="Datenschutz" description="Datenschutzerklärung von PACO Schwarma">
+  <div class="min-h-screen pt-32 pb-24 px-6">
+    <div class="max-w-2xl mx-auto">
+      <h1
+        class="text-6xl uppercase text-white mb-12"
+        style="font-family: 'Bebas Neue', sans-serif;"
+      >
+        Datenschutz&shy;erklärung
+      </h1>
+
+      <div class="space-y-8 text-[#888] text-sm leading-relaxed">
+        <section>
+          <h2 class="text-white font-bold text-base mb-2 tracking-wider uppercase">1. Datenschutz auf einen Blick</h2>
+          <p>
+            Die folgenden Hinweise geben einen einfachen Überblick darüber, was mit Ihren personenbezogenen Daten
+            passiert, wenn Sie diese Website besuchen. Personenbezogene Daten sind alle Daten, mit denen Sie
+            persönlich identifiziert werden können.
+          </p>
+        </section>
+
+        <section>
+          <h2 class="text-white font-bold text-base mb-2 tracking-wider uppercase">2. Datenerfassung auf dieser Website</h2>
+          <h3 class="text-[#aaa] font-bold mb-1">Kontakt- und Bestellformular</h3>
+          <p>
+            Wenn Sie uns per Formular Anfragen oder Bestellungen zukommen lassen, werden Ihre Angaben aus dem
+            Anfrageformular inklusive der von Ihnen dort angegebenen Kontaktdaten zwecks Bearbeitung der Anfrage
+            und für den Fall von Anschlussfragen bei uns gespeichert. Diese Daten geben wir nicht ohne Ihre
+            Einwilligung weiter. Rechtsgrundlage: Art. 6 Abs. 1 lit. b DSGVO.
+          </p>
+          <h3 class="text-[#aaa] font-bold mb-1 mt-4">Server-Log-Dateien</h3>
+          <p>
+            Der Provider der Seiten erhebt und speichert automatisch Informationen in sogenannten Server-Log-Dateien,
+            die Ihr Browser automatisch übermittelt. Diese Daten werden nicht mit anderen Datenquellen zusammengeführt.
+            Rechtsgrundlage: Art. 6 Abs. 1 lit. f DSGVO.
+          </p>
+        </section>
+
+        <section>
+          <h2 class="text-white font-bold text-base mb-2 tracking-wider uppercase">3. Ihre Rechte</h2>
+          <p>
+            Sie haben jederzeit das Recht auf unentgeltliche Auskunft über Ihre gespeicherten personenbezogenen Daten,
+            deren Herkunft und Empfänger und den Zweck der Datenverarbeitung sowie ein Recht auf Berichtigung oder
+            Löschung dieser Daten. Hierzu sowie zu weiteren Fragen zum Thema Datenschutz können Sie sich jederzeit
+            an uns wenden: <a href={`mailto:${email}`} class="text-[#FF4500] hover:underline">{email}</a>
+          </p>
+        </section>
+
+        <section>
+          <h2 class="text-white font-bold text-base mb-2 tracking-wider uppercase">4. Google Maps</h2>
+          <p>
+            Diese Seite nutzt Google Maps zur Darstellung interaktiver Karten. Anbieter ist Google Ireland Limited,
+            Gordon House, Barrow Street, Dublin 4, Irland. Durch Nutzung von Google Maps können Informationen über
+            die Benutzung dieser Website an Google übertragen werden. Rechtsgrundlage: Art. 6 Abs. 1 lit. f DSGVO.
+          </p>
+        </section>
+
+        <section>
+          <h2 class="text-white font-bold text-base mb-2 tracking-wider uppercase">5. Externe Links</h2>
+          <p>
+            Diese Website enthält Links zu externen Diensten (Instagram, TikTok). Beim Anklicken dieser Links gelten
+            die Datenschutzbestimmungen der jeweiligen Anbieter.
+          </p>
+        </section>
+      </div>
+
+      <div class="mt-12">
+        <a href="/" class="text-[#555] hover:text-[#FF4500] text-xs tracking-widest uppercase transition-colors">
+          ← Zurück zur Startseite
+        </a>
+      </div>
+    </div>
+  </div>
+</BaseLayout>

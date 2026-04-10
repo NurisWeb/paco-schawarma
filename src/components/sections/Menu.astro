@@ -1,0 +1,224 @@
+---
+import { menuCategories, menuCategoriesExtra } from '@/data/menu';
+
+const featured   = menuCategories[0]?.items[0];
+const arabiTeller = menuCategories[0]?.items[1];
+const snacks     = menuCategories[1]?.items ?? [];
+const extras     = menuCategories[2]?.items[0];
+const drinks     = menuCategories[3]?.items[0];
+---
+
+<section id="menu" class="bg-[#111] py-32 px-6 md:px-12 relative">
+  <div class="max-w-7xl mx-auto">
+
+    <!-- Header -->
+    <div class="flex flex-col md:flex-row justify-between items-start mb-14 gap-6">
+      <div>
+        <h2
+          class="text-white uppercase leading-none"
+          style="font-family: 'Bebas Neue', sans-serif; font-size: clamp(3rem, 8vw, 7.5rem); line-height: 0.85;"
+        >
+          <span class="text-[#FF4500]">Das</span> Menü
+        </h2>
+        <p class="text-[#888] text-xs uppercase tracking-[0.25em] font-bold mt-2">
+          Kleine Karte. Maximaler Fokus.
+        </p>
+      </div>
+      <p class="text-[#333] text-xs uppercase tracking-widest"
+        style="font-family: 'Bebas Neue', sans-serif; font-size: 1.1rem; letter-spacing: 0.15em;">
+        Preise inkl. MwSt. · Allergene auf Anfrage
+      </p>
+    </div>
+
+    <!-- ─── Basis-Menü Grid ──────────────────────────────────────────────── -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-4" id="menu-base">
+
+      <!-- Featured Item (2 Spalten, full-bleed Foto) -->
+      {featured && (
+        <div
+          class="md:col-span-2 group relative overflow-hidden bg-[#141414] border border-[#222] hover:border-[#FF4500] transition-colors duration-300 flex flex-col justify-end"
+          style="min-height: 480px;"
+        >
+          <img
+            src={featured.image}
+            alt={featured.name}
+            class="absolute inset-0 w-full h-full object-cover opacity-40 group-hover:opacity-60 group-hover:scale-105 transition-all duration-700"
+            loading="lazy"
+          />
+          <div class="absolute inset-0 bg-gradient-to-t from-[#0a0a0a] via-[#0a0a0a]/50 to-transparent"></div>
+          <div class="relative z-10 p-8 md:p-10 flex justify-between items-end gap-4">
+            <div>
+              {featured.badge && (
+                <span class="inline-block bg-[#FF4500] text-[#050505] text-xs font-black tracking-widest uppercase px-3 py-1 mb-4">
+                  {featured.badge}
+                </span>
+              )}
+              <h3
+                class="text-white leading-none mb-3 uppercase"
+                style="font-family: 'Bebas Neue', sans-serif; font-size: clamp(2.5rem, 5vw, 4rem);"
+              >
+                {featured.name}
+              </h3>
+              <p class="text-[#888] text-sm leading-relaxed max-w-sm">{featured.description}</p>
+            </div>
+            <div class="text-[#FF4500] whitespace-nowrap"
+              style="font-family: 'Bebas Neue', sans-serif; font-size: 3.5rem; line-height: 1;">
+              {featured.price.toFixed(2).replace('.', ',')}€
+            </div>
+          </div>
+        </div>
+      )}
+
+      <!-- Rechte Spalte -->
+      <div class="flex flex-col gap-4">
+        {arabiTeller && (
+          <div class="bg-[#0a0a0a] border border-[#222] flex flex-col justify-between group hover:border-[#FF4500] transition-colors overflow-hidden" style="flex: 1;">
+            <div class="h-36 overflow-hidden">
+              <img
+                src={arabiTeller.image}
+                alt={arabiTeller.name}
+                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                loading="lazy"
+              />
+            </div>
+            <div class="p-5">
+              {arabiTeller.badge && (
+                <span class="text-[#FF4500] text-xs font-bold tracking-widest uppercase block mb-1">{arabiTeller.badge}</span>
+              )}
+              <div class="flex justify-between items-center gap-4">
+                <h3 class="text-white uppercase leading-none"
+                  style="font-family: 'Bebas Neue', sans-serif; font-size: 1.75rem;">
+                  {arabiTeller.name}
+                </h3>
+                <span class="text-white group-hover:text-[#FF4500] transition-colors whitespace-nowrap"
+                  style="font-family: 'Bebas Neue', sans-serif; font-size: 1.75rem;">
+                  {arabiTeller.price.toFixed(2).replace('.', ',')}€
+                </span>
+              </div>
+              <p class="text-[#444] text-xs leading-relaxed mt-1">{arabiTeller.description}</p>
+            </div>
+          </div>
+        )}
+
+        {snacks.map(item => (
+          <div class="bg-[#0a0a0a] border border-[#222] group hover:border-[#FF4500] transition-colors p-4">
+            <div class="flex justify-between items-center gap-4">
+              <div>
+                {item.badge && (
+                  <span class="text-[#FF4500] text-xs font-bold tracking-widest uppercase block mb-0.5">{item.badge}</span>
+                )}
+                <h3 class="text-white font-bold text-sm uppercase tracking-wider">{item.name}</h3>
+                <p class="text-[#444] text-xs mt-0.5">{item.description}</p>
+              </div>
+              <span class="text-white whitespace-nowrap group-hover:text-[#FF4500] transition-colors"
+                style="font-family: 'Bebas Neue', sans-serif; font-size: 1.5rem;">
+                {item.price.toFixed(2).replace('.', ',')}€
+              </span>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+
+    <!-- ─── Mehr laden: Teller + Beilagen ───────────────────────────────── -->
+    <div id="menu-extra" class="hidden mt-4 space-y-4">
+      {menuCategoriesExtra.map(cat => (
+        <div>
+          <h3
+            class="text-[#FF4500] text-xs uppercase tracking-[0.3em] font-bold mb-3 mt-6"
+          >
+            {cat.title}
+          </h3>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            {cat.items.map(item => (
+              <div class="bg-[#0a0a0a] border border-[#222] group hover:border-[#FF4500] transition-colors overflow-hidden flex flex-col">
+                {item.image && (
+                  <div class="h-40 overflow-hidden">
+                    <img
+                      src={item.image}
+                      alt={item.name}
+                      class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                      loading="lazy"
+                    />
+                  </div>
+                )}
+                <div class="p-5 flex justify-between items-start gap-4 flex-1">
+                  <div>
+                    {item.badge && (
+                      <span class="text-[#FF4500] text-xs font-bold tracking-widest uppercase block mb-1">{item.badge}</span>
+                    )}
+                    <h4 class="text-white font-bold uppercase tracking-wider text-sm">{item.name}</h4>
+                    <p class="text-[#444] text-xs mt-1 leading-relaxed">{item.description}</p>
+                  </div>
+                  <span class="text-white whitespace-nowrap group-hover:text-[#FF4500] transition-colors shrink-0"
+                    style="font-family: 'Bebas Neue', sans-serif; font-size: 1.5rem;">
+                    {item.price.toFixed(2).replace('.', ',')}€
+                  </span>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      ))}
+    </div>
+
+    <!-- ─── Extras & Getränke ────────────────────────────────────────────── -->
+    <div class="mt-4 grid grid-cols-1 md:grid-cols-2 gap-4">
+      {extras && (
+        <div class="bg-[#0a0a0a] border border-[#222] flex items-center gap-5 p-4">
+          <span class="text-2xl" aria-hidden="true">🧄</span>
+          <div class="flex-1">
+            <h3 class="text-white font-bold text-sm uppercase tracking-wider">{extras.name}</h3>
+            <p class="text-[#444] text-xs">{extras.description}</p>
+          </div>
+          <span class="text-white whitespace-nowrap"
+            style="font-family: 'Bebas Neue', sans-serif; font-size: 1.5rem;">
+            je {extras.price.toFixed(2).replace('.', ',')}€
+          </span>
+        </div>
+      )}
+      {drinks && (
+        <div class="bg-[#0a0a0a] border border-[#222] flex items-center gap-5 p-4">
+          <span class="text-2xl" aria-hidden="true">🥤</span>
+          <div class="flex-1">
+            <h3 class="text-white font-bold text-sm uppercase tracking-wider">{drinks.name}</h3>
+            <p class="text-[#444] text-xs">{drinks.description}</p>
+          </div>
+          <span class="text-white whitespace-nowrap"
+            style="font-family: 'Bebas Neue', sans-serif; font-size: 1.5rem;">
+            ab {drinks.price.toFixed(2).replace('.', ',')}€
+          </span>
+        </div>
+      )}
+    </div>
+
+    <!-- ─── Mehr laden Button ────────────────────────────────────────────── -->
+    <div class="mt-10 text-center">
+      <button
+        id="menu-load-more"
+        class="inline-flex items-center gap-3 border border-[#333] hover:border-[#FF4500] text-[#555] hover:text-[#FF4500] text-xs font-bold tracking-widest uppercase px-8 py-4 transition-all duration-200"
+      >
+        <span id="load-more-label">Weitere Gerichte laden</span>
+        <svg id="load-more-icon" width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+          <path d="M7 1v12M1 7l6 6 6-6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </button>
+    </div>
+
+  </div>
+</section>
+
+<script>
+  const btn = document.getElementById('menu-load-more');
+  const extra = document.getElementById('menu-extra');
+  const label = document.getElementById('load-more-label');
+  const icon  = document.getElementById('load-more-icon');
+
+  let expanded = false;
+  btn.addEventListener('click', () => {
+    expanded = !expanded;
+    extra.classList.toggle('hidden', !expanded);
+    label.textContent = expanded ? 'Weniger anzeigen' : 'Weitere Gerichte laden';
+    icon.style.transform = expanded ? 'rotate(180deg)' : '';
+  });
+</script>

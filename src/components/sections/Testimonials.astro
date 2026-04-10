@@ -1,0 +1,80 @@
+---
+const reviews = [
+  {
+    text: 'Brot perfekt cross. Fleisch schön saftig. Knoblauchsoße kreativ.',
+    author: '@marco_streetfood',
+    platform: 'TikTok',
+    stars: 5,
+  },
+  {
+    text: 'Endlich ein Laden ohne Standardspieß. Man schmeckt die Marinade voll raus.',
+    author: '@food.berlin.24',
+    platform: 'Instagram',
+    stars: 5,
+  },
+  {
+    text: 'Preis-Leistung absolut wild. Arabi Teller reicht für zwei.',
+    author: '@hungry_hendrik',
+    platform: 'Google',
+    stars: 5,
+  },
+  {
+    text: 'Direkt nach dem Club. Öffnungszeiten sind ein Segen.',
+    author: '@mia.eats.everything',
+    platform: 'TikTok',
+    stars: 5,
+  },
+];
+---
+
+<section id="bewertungen" class="bg-[#FF4500] py-24 px-6 md:px-12 relative overflow-hidden">
+  <!-- Riesen-Anführungszeichen im Hintergrund -->
+  <div
+    class="absolute select-none pointer-events-none text-[#050505] leading-none"
+    style="top: -2rem; left: -1rem; font-family: 'Bebas Neue', sans-serif; font-size: 30rem; opacity: 0.1;"
+    aria-hidden="true"
+  >"</div>
+
+  <div class="max-w-6xl mx-auto flex flex-col md:flex-row gap-16 items-center relative z-10">
+
+    <!-- Haupt-Zitat -->
+    <div class="md:w-1/2">
+      <blockquote
+        class="uppercase text-[#050505] leading-none"
+        style="font-family: 'Bebas Neue', sans-serif; font-size: clamp(3.5rem, 7vw, 6.5rem); line-height: 0.88;"
+      >
+        Krank bestes Fleisch der Stadt.
+      </blockquote>
+      <cite
+        class="not-italic text-[#050505]/60 text-sm tracking-[0.2em] uppercase mt-8 flex items-center gap-3 font-bold block"
+      >
+        <span class="block w-8 h-px bg-[#050505]/40"></span>
+        @genc.paranza_de · TikTok
+      </cite>
+    </div>
+
+    <!-- Review Cards -->
+    <div class="md:w-1/2 flex flex-col gap-5">
+      {reviews.slice(0, 2).map((r, i) => (
+        <div
+          class="bg-[#0a0a0a] p-7 text-white hover:-translate-y-1.5 transition-transform duration-200"
+          style={i === 0 ? 'margin-left: 2rem;' : ''}
+        >
+          <!-- Sterne -->
+          <div class="flex gap-0.5 mb-4" aria-label={`${r.stars} von 5 Sternen`}>
+            {Array.from({ length: r.stars }).map(() => (
+              <svg width="14" height="14" viewBox="0 0 14 14" fill="#FF4500" aria-hidden="true">
+                <path d="M7 1l1.8 3.6L13 5.4l-3 2.9.7 4.1L7 10.4l-3.7 2 .7-4.1-3-2.9 4.2-.8L7 1z"/>
+              </svg>
+            ))}
+          </div>
+          <p class="text-white font-medium text-base leading-snug mb-5">"{r.text}"</p>
+          <div class="flex justify-between items-center">
+            <span class="text-[#555] text-xs uppercase tracking-widest">{r.author}</span>
+            <span class="text-[#333] text-xs">{r.platform}</span>
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

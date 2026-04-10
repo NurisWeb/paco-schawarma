@@ -1,0 +1,122 @@
+---
+import { ClientRouter } from 'astro:transitions';
+import { Head as Capo } from 'astro-capo';
+import Header from '@/components/layout/Header.astro';
+import Footer from '@/components/layout/Footer.astro';
+import '@/styles/global.css';
+
+
+interface Props {
+  title?: string;
+  description?: string;
+  ogImage?: string;
+  ogImageAlt?: string;
+  canonical?: string;
+}
+
+const {
+  title = import.meta.env.SITE_NAME,
+  description = import.meta.env.SITE_DESCRIPTION,
+  ogImage = import.meta.env.OG_IMAGE_URL,
+  ogImageAlt = import.meta.env.OG_IMAGE_ALT,
+  canonical = new URL(Astro.url.pathname, import.meta.env.SITE_URL).toString(),
+} = Astro.props;
+
+const siteName = import.meta.env.SITE_NAME;
+const themeColor = import.meta.env.SITE_THEME_COLOR ?? '#FF4500';
+const twitterHandle = import.meta.env.TWITTER_HANDLE ?? '';
+
+const fullTitle = title === siteName ? title : `${title} | ${siteName}`;
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'Restaurant',
+  name: siteName,
+  image: ogImage,
+  url: import.meta.env.SITE_URL,
+  telephone: import.meta.env.CONTACT_PHONE,
+  email: import.meta.env.CONTACT_EMAIL,
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: import.meta.env.ADDRESS_STREET,
+    postalCode: import.meta.env.ADDRESS_ZIP,
+    addressLocality: import.meta.env.ADDRESS_CITY,
+    addressCountry: 'DE',
+  },
+  openingHours: [
+    `Mo-Do ${import.meta.env.OPENING_MON_THU}`,
+    `Fr-Sa ${import.meta.env.OPENING_FRI_SAT}`,
+    `So ${import.meta.env.OPENING_SUN}`,
+  ],
+  servesCuisine: ['Schwarma', 'Döner', 'Wrap', 'Falafel'],
+  priceRange: '€',
+  hasMenu: `${import.meta.env.SITE_URL}/#menu`,
+};
+---
+
+<!doctype html>
+<meta http-equiv="content-type" content="text/html;charset=utf-8" />
+<html lang="de">
+
+    <Capo />
+
+    <!-- Charset & Viewport -->
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <!-- Primary Meta -->
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href={canonical} />
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+
+    <!-- App / Theme -->
+    <meta name="theme-color" content={themeColor} />
+    <meta name="application-name" content={siteName} />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content={siteName} />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+
+    <!-- Open Graph — Facebook, Instagram, WhatsApp, LinkedIn, Discord, Telegram, Pinterest -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={ogImageAlt} />
+    <meta property="og:site_name" content={siteName} />
+    <meta property="og:locale" content={import.meta.env.SITE_LOCALE ?? 'de_DE'} />
+
+    <!-- Twitter / X -->
+    <meta name="twitter:card" content="summary_large_image" />
+    {twitterHandle && <meta name="twitter:site" content={twitterHandle} />}
+    <meta name="twitter:title" content={fullTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+    <meta name="twitter:image:alt" content={ogImageAlt} />
+
+    <!-- Pinterest -->
+    <meta name="pinterest:description" content={description} />
+    <meta name="pinterest:media" content={ogImage} />
+
+    <!-- Fonts: self-hosted (DSGVO-konform, keine Übertragung an Google) -->
+
+    <!-- JSON-LD LocalBusiness Schema -->
+    <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+
+    <ClientRouter />
+    <Capo />
+  <body class="bg-[#0a0a0a] text-white">
+    <Header />
+    <main>
+      <slot />
+    </main>
+    <Footer />
+  </body>
+</html>

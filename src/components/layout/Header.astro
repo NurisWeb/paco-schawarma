@@ -1,0 +1,169 @@
+---
+const navLinks = [
+  { href: '#handwerk', label: 'Handwerk' },
+  { href: '#menu',     label: 'Menü' },
+  { href: '#ort',      label: 'Ort' },
+];
+
+const openingHours = import.meta.env.OPENING_MON_THU ?? '11:00 – 22:00';
+---
+
+<header
+  id="header"
+  class="fixed top-0 left-0 right-0 z-50 transition-all duration-300"
+>
+  <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between gap-6">
+
+    <!-- Logo -->
+    <a href="/" class="flex items-center group shrink-0" aria-label="PACO Schwarma – Startseite">
+      <span
+        class="font-display text-white group-hover:text-[#FF4500] transition-colors duration-200"
+        style="font-family: 'Bebas Neue', sans-serif; font-size: 2rem; letter-spacing: 0.12em;"
+      >PACO</span>
+      <span
+        class="text-[#FF4500]"
+        style="font-family: 'Bebas Neue', sans-serif; font-size: 1.5rem;"
+      >.</span>
+    </a>
+
+    <!-- Desktop Nav (centered) -->
+    <nav class="hidden md:flex items-center gap-10 flex-1 justify-center" aria-label="Hauptnavigation">
+      {navLinks.map(link => (
+        <a
+          href={link.href}
+          class="text-xs font-bold tracking-[0.22em] uppercase text-[#666] hover:text-white transition-colors duration-200"
+        >
+          {link.label}
+        </a>
+      ))}
+    </nav>
+
+    <!-- Right: Heute Offen + CTA -->
+    <div class="hidden md:flex items-center gap-4 shrink-0">
+      <!-- Heute Offen -->
+      <div id="opening-badge" class="flex items-center gap-2 text-xs tracking-wide">
+        <span class="w-1.5 h-1.5 rounded-full bg-[#4ade80] shrink-0" id="open-dot" style="display:none;"></span>
+        <span class="w-1.5 h-1.5 rounded-full bg-[#ef4444] shrink-0" id="closed-dot" style="display:none;"></span>
+        <span class="text-[#555] uppercase tracking-widest font-bold text-[10px]" id="open-label"></span>
+        <span class="text-white font-bold text-[11px]" id="open-time"></span>
+      </div>
+
+      <!-- CTA -->
+      <a
+        href="#bestellen"
+        class="inline-flex items-center gap-2 bg-[#FF4500] hover:bg-[#CC3700] text-white font-bold tracking-widest uppercase px-5 py-2.5 transition-colors duration-200"
+        style="font-family: 'Bebas Neue', sans-serif; font-size: 1.1rem; letter-spacing: 0.15em;"
+      >
+        Bestellen
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+          <path d="M1 7h12M8 2l5 5-5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </a>
+    </div>
+
+    <!-- Mobile Hamburger -->
+    <button
+      id="menu-toggle"
+      class="md:hidden flex flex-col gap-1.5 p-2"
+      aria-label="Menü öffnen"
+      aria-expanded="false"
+      aria-controls="mobile-nav"
+    >
+      <span class="w-6 h-0.5 bg-white transition-all duration-300 origin-center" id="bar1"></span>
+      <span class="w-6 h-0.5 bg-white transition-all duration-300" id="bar2"></span>
+      <span class="w-6 h-0.5 bg-white transition-all duration-300 origin-center" id="bar3"></span>
+    </button>
+  </div>
+
+  <!-- Mobile Nav -->
+  <nav
+    id="mobile-nav"
+    class="md:hidden hidden border-t border-[#222] bg-[#0a0a0a]/98 backdrop-blur-md"
+    aria-label="Mobile Navigation"
+  >
+    <div class="max-w-7xl mx-auto px-6 py-6 flex flex-col gap-6">
+      {navLinks.map(link => (
+        <a
+          href={link.href}
+          class="mobile-nav-link text-2xl tracking-widest uppercase text-[#555] hover:text-white transition-colors"
+          style="font-family: 'Bebas Neue', sans-serif;"
+        >
+          {link.label}
+        </a>
+      ))}
+      <a
+        href="#bestellen"
+        class="mobile-nav-link inline-flex items-center justify-center gap-2 bg-[#FF4500] hover:bg-[#CC3700] text-white font-bold tracking-widest uppercase px-5 py-3 transition-colors"
+        style="font-family: 'Bebas Neue', sans-serif; font-size: 1.25rem;"
+      >
+        Bestellen →
+      </a>
+    </div>
+  </nav>
+</header>
+
+<script>
+  // ─── Scroll-Effekt ───────────────────────────────────────────────────────
+  const header = document.getElementById('header');
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 20) {
+      header.classList.add('bg-[#050505]/95', 'backdrop-blur-md', 'border-b', 'border-[#1a1a1a]');
+    } else {
+      header.classList.remove('bg-[#050505]/95', 'backdrop-blur-md', 'border-b', 'border-[#1a1a1a]');
+    }
+  }, { passive: true });
+
+  // ─── Hamburger ──────────────────────────────────────────────────────────
+  const toggle = document.getElementById('menu-toggle');
+  const mobileNav = document.getElementById('mobile-nav');
+  const bar1 = document.getElementById('bar1');
+  const bar2 = document.getElementById('bar2');
+  const bar3 = document.getElementById('bar3');
+
+  toggle.addEventListener('click', () => {
+    const open = toggle.getAttribute('aria-expanded') === 'true';
+    toggle.setAttribute('aria-expanded', String(!open));
+    mobileNav.classList.toggle('hidden');
+    bar1.style.transform = !open ? 'translateY(8px) rotate(45deg)' : '';
+    bar2.style.opacity   = !open ? '0' : '1';
+    bar3.style.transform = !open ? 'translateY(-8px) rotate(-45deg)' : '';
+  });
+
+  document.querySelectorAll('.mobile-nav-link').forEach(link => {
+    link.addEventListener('click', () => {
+      mobileNav.classList.add('hidden');
+      toggle.setAttribute('aria-expanded', 'false');
+      bar1.style.transform = '';
+      bar2.style.opacity = '1';
+      bar3.style.transform = '';
+    });
+  });
+
+  // ─── Heute Offen Badge ──────────────────────────────────────────────────
+  (function () {
+    const openDot   = document.getElementById('open-dot');
+    const closedDot = document.getElementById('closed-dot');
+    const openLabel = document.getElementById('open-label');
+    const openTime  = document.getElementById('open-time');
+
+    const OPEN  = '11:00';
+    const CLOSE = '22:00';
+
+    const now = new Date();
+    const hhmm = (h, m) => h * 60 + m;
+    const [oh, om] = OPEN.split(':').map(Number);
+    const [ch, cm] = CLOSE.split(':').map(Number);
+    const current = hhmm(now.getHours(), now.getMinutes());
+    const isOpen  = current >= hhmm(oh, om) && current < hhmm(ch, cm);
+
+    if (isOpen) {
+      openDot.style.display = 'inline-block';
+      openLabel.textContent = 'Heute offen';
+      openTime.textContent  = OPEN + ' – ' + CLOSE;
+    } else {
+      closedDot.style.display = 'inline-block';
+      openLabel.textContent = 'Heute geschlossen';
+      openTime.textContent  = 'öffnet ' + OPEN + ' Uhr';
+    }
+  })();
+</script>

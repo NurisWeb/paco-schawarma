@@ -1,0 +1,30 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm create:*)",
+      "Bash(npm install:*)",
+      "Bash(npm run:*)",
+      "Bash(curl -s -o /dev/null -w \"%{http_code}\" http://localhost:4321/)",
+      "Bash(kill %1)",
+      "Bash(npx -y @aidesigner/agent-skills whoami)",
+      "Bash(npx -y @aidesigner/agent-skills --help)",
+      "Bash(npx -y @aidesigner/agent-skills doctor)",
+      "Bash(npx -y @aidesigner/agent-skills generate --prompt \"Dark premium streetfood restaurant landing page for PACO Schwarma. Bold, energetic, urban vibe. Deep black backgrounds with fiery orange \\(#FF4500\\) accents used sparingly but powerfully. Bebas Neue for headlines — all caps, massive scale. Hero takes over the full viewport with dramatic food photography and a strong CTA. Menu section with featured item spanning two columns. Testimonials on a full-bleed orange background for contrast. Order form with dark card styling. Overall feel: confident, raw, no fluff.\")",
+      "mcp__aidesigner__generate_design",
+      "Bash(npx -y @aidesigner/agent-skills capture --html-file .aidesigner/mcp-latest.html --prompt \"Dark premium streetfood restaurant landing page for PACO Schwarma — bold edgy German Schwarma imbiss, brutalist typographic scale, near-black backgrounds, fiery orange accent, Bebas Neue display, dense energetic layout\" --transport mcp --remote-run-id \"49507f7c-6845-46ec-ba05-19492b5ddecd\")",
+      "Bash(npx -y @aidesigner/agent-skills preview --id \"2026-04-05T15-27-02-308Z-dark-premium-streetfood-restaurant-l\")",
+      "Bash(npx @aidesigner/agent-skills adopt --id \"2026-04-05T15-27-02-308Z-dark-premium-streetfood-restaurant-l\")",
+      "Bash(npm update:*)",
+      "Bash(node -e ':*)",
+      "Bash(ls \"C:/Users/gns/Desktop/Projekte/paco_schawarma/tailwind.config\"*)",
+      "Bash(curl -L https://fonts.gstatic.com/s/bebasneuepro/v3/oY1Z8g7Kk8aTrFQZpLULFVhOaA.woff2 -o C:/Users/gns/Desktop/Projekte/paco_schawarma/public/fonts/BebasNeue.woff2)",
+      "Bash(curl -L https://fonts.gstatic.com/s/inter/v19/UcCO3FwrK3iLTeHuS_nVMrMxCp50SjIw2boKoduKmMEVuLyfAZ9hiA.woff2 -o C:/Users/gns/Desktop/Projekte/paco_schawarma/public/fonts/Inter-Regular.woff2)",
+      "Bash(curl -L https://fonts.gstatic.com/s/inter/v19/UcCO3FwrK3iLTeHuS_nVMrMxCp50SjIw2boKoduKmMEVuI6fAZ9hiA.woff2 -o C:/Users/gns/Desktop/Projekte/paco_schawarma/public/fonts/Inter-Bold.woff2)",
+      "Bash(xxd \"C:/Users/gns/Desktop/Projekte/paco_schawarma/public/fonts/BebasNeue.woff2\")"
+    ]
+  },
+  "enableAllProjectMcpServers": true,
+  "enabledMcpjsonServers": [
+    "aidesigner"
+  ]
+}

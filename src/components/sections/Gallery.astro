@@ -1,0 +1,90 @@
+---
+// Alle Bilder via Unsplash CDN — keine lokalen 404s
+const images = [
+  {
+    src: 'https://images.unsplash.com/photo-1529193591184-b1d58069ecdd?w=1200&q=80&auto=format&fit=crop',
+    alt: 'Gegrilltes Schwarma-Fleisch frisch vom Spieß',
+    wide: true,
+  },
+  {
+    src: 'https://images.unsplash.com/photo-1574484284002-952d92456975?w=800&q=80&auto=format&fit=crop',
+    alt: 'Fleisch über offener Flamme gegrillt',
+    wide: false,
+  },
+  {
+    src: 'https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=800&q=80&auto=format&fit=crop',
+    alt: 'Street Food Close-up',
+    wide: false,
+  },
+  {
+    src: 'https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=800&q=80&auto=format&fit=crop',
+    alt: 'Arabi Teller mit Hummus und Beilagen',
+    wide: false,
+  },
+  {
+    src: 'https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=800&q=80&auto=format&fit=crop',
+    alt: 'Hausgemachte Toum Soße',
+    wide: false,
+  },
+  {
+    src: 'https://images.unsplash.com/photo-1544025162-d76694265947?w=800&q=80&auto=format&fit=crop',
+    alt: 'BBQ-Fleisch vom Grill',
+    wide: false,
+  },
+];
+---
+
+<section id="galerie" class="py-32 px-6 md:px-12 bg-[#0d0d0d] border-b border-[#222]">
+  <div class="max-w-7xl mx-auto">
+
+    <div class="mb-12">
+      <div class="flex items-center gap-4 mb-3">
+        <span class="block w-10 h-px bg-[#FF4500]"></span>
+        <span class="text-[#FF4500] text-xs font-bold tracking-[0.3em] uppercase">// Einblicke</span>
+      </div>
+      <h2
+        class="text-white uppercase leading-none"
+        style="font-family: 'Bebas Neue', sans-serif; font-size: clamp(3rem, 8vw, 7.5rem); line-height: 0.85;"
+      >
+        Galerie
+      </h2>
+    </div>
+
+    <!-- Masonry-ähnliches Grid -->
+    <div class="grid grid-cols-2 md:grid-cols-3 gap-3">
+      {images.map((img) => (
+        <div
+          class={`relative overflow-hidden group cursor-pointer ${img.wide ? 'md:col-span-2 md:row-span-2' : ''}`}
+          style={img.wide ? 'min-height: 420px;' : 'aspect-ratio: 1 / 1;'}
+        >
+          <img
+            src={img.src}
+            alt={img.alt}
+            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+            loading="lazy"
+            decoding="async"
+          />
+          <!-- Orange Hover-Overlay -->
+          <div class="absolute inset-0 bg-[#FF4500]/0 group-hover:bg-[#FF4500]/15 transition-colors duration-300"></div>
+        </div>
+      ))}
+    </div>
+
+    <!-- Instagram CTA -->
+    <div class="mt-8 text-center">
+      <a
+        href={import.meta.env.SOCIAL_INSTAGRAM}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="inline-flex items-center gap-3 text-[#444] hover:text-[#FF4500] transition-colors text-xs tracking-widest uppercase font-bold"
+      >
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
+          <circle cx="12" cy="12" r="4"/>
+          <circle cx="17.5" cy="6.5" r="0.8" fill="currentColor" stroke="none"/>
+        </svg>
+        Mehr auf Instagram →
+      </a>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,35 @@
+---
+const items = [
+  'Täglich frisch gebacken',
+  'Nachts bis 22 Uhr',
+  '100% Kalbfleisch',
+  'Hausgemacht',
+  'Kein Hack',
+  'Kein Kompromiss',
+  'Über Nacht mariniert',
+  '14 Gewürze',
+];
+
+const doubled = [...items, ...items, ...items];
+---
+
+<div
+  class="bg-[#FF4500] overflow-hidden relative border-y border-[#FF4500]"
+  style="padding: 0.6rem 0;"
+  aria-hidden="true"
+>
+  <div
+    class="marquee-track flex whitespace-nowrap"
+    style="width: max-content;"
+  >
+    {doubled.map((item) => (
+      <span
+        class="inline-flex items-center gap-4 px-6"
+        style="font-family: 'Bebas Neue', sans-serif; font-size: clamp(1.5rem, 3vw, 2.5rem); letter-spacing: 0.08em; color: #050505; text-transform: uppercase;"
+      >
+        {item}
+        <span style="color: rgba(5,5,5,0.35); font-size: 0.8em;">✵</span>
+      </span>
+    ))}
+  </div>
+</div>
